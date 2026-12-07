@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Search } from "lucide-react";
@@ -6,23 +7,11 @@ import BlogCard from "../components/BlogCard";
 function Home() {
 
   const [blogs, setBlogs] = useState([]);
-
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
 
-  const [category, setCategory] = useState("All");
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const categories = [
-    "All",
-    "Technology",
-    "Startup",
-    "Lifestyle",
-    "Finance",
-    "Education",
-  ];
 
   useEffect(() => {
 
@@ -37,9 +26,8 @@ function Home() {
           "http://localhost:5000/api/blogs",
           {
             params: {
-              search: search,
-              category: category === "All" ? "" : category,
-            },
+              search: search
+            }
           }
         );
 
@@ -48,7 +36,6 @@ function Home() {
       } catch (error) {
 
         console.log(error);
-
         setError("Unable to load blogs. Please try again.");
 
       } finally {
@@ -61,14 +48,11 @@ function Home() {
 
     fetchBlogs();
 
-  }, [search, category]);
+  }, [search]);
 
   const handleSearch = (e) => {
-
     e.preventDefault();
-
     setSearch(searchInput.trim());
-
   };
 
   return (
@@ -129,30 +113,6 @@ function Home() {
 
       <section className="max-w-[1500px] mx-auto px-6 md:px-12 pb-20">
 
-        {/* Categories */}
-
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-
-          {categories.map((item) => (
-
-            <button
-              key={item}
-              onClick={() => setCategory(item)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition ${
-                category === item
-                  ? "bg-indigo-600 text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-indigo-100 hover:text-indigo-600"
-              }`}
-            >
-              {item}
-            </button>
-
-          ))}
-
-        </div>
-
-        {/* Heading */}
-
         <div className="mb-8">
 
           <h2 className="text-2xl font-bold text-gray-900">
@@ -168,21 +128,17 @@ function Home() {
         {/* Loading */}
 
         {loading && (
-
           <p className="text-center py-16 text-gray-500">
             Loading blogs...
           </p>
-
         )}
 
         {/* Error */}
 
         {!loading && error && (
-
           <p className="text-center py-16 text-red-500">
             {error}
           </p>
-
         )}
 
         {/* Blog Grid */}
@@ -194,12 +150,10 @@ function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
               {blogs.map((blog) => (
-
                 <BlogCard
                   key={blog._id}
                   blog={blog}
                 />
-
               ))}
 
             </div>

@@ -6,6 +6,7 @@ import Blog from "../models/Blog.js";
 
 export const createBlog = async (req, res) => {
   try {
+     console.log("CREATE BLOG API CALLED");
     const {
       title,
       subtitle,
@@ -49,9 +50,25 @@ export const createBlog = async (req, res) => {
 
 // GET ALL PUBLISHED BLOGS
 
+
+
 export const getAllBlogs = async (req, res) => {
   try {
-    const blogs = await Blog.find({ status: "Published" })
+
+    const { search } = req.query;
+
+    const filter = {
+      status: "Published"
+    };
+
+    if (search) {
+      filter.title = {
+        $regex: search,
+        $options: "i"
+      };
+    }
+
+    const blogs = await Blog.find(filter)
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -61,12 +78,16 @@ export const getAllBlogs = async (req, res) => {
     });
 
   } catch (error) {
+
     res.status(500).json({
       success: false,
       message: error.message
     });
+
   }
 };
+
+
 
 
 

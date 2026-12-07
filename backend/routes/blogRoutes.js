@@ -18,7 +18,8 @@ router.get("/", getAllBlogs);
 router.get("/:id", getBlogById);
 
 // Admin routes
-router.post("/", protect, upload.single("image"), createBlog);
+router.post("/", upload.single("image"), createBlog);
+// router.post("/", protect, upload.single("image"), createBlog);
 router.put("/:id", protect, upload.single("image"), updateBlog);
 router.delete("/:id", protect, deleteBlog);
 
