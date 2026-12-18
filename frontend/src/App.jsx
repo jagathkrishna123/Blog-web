@@ -15,7 +15,7 @@ function App() {
 
       <Routes>
 
-        <Route path="/" element={<Home />} />        {/* page to show all blogs */}
+        <Route path="/" element={<Home/>} />        {/* page to show all blogs */}
         
 
         <Route path="/blog/:id" element={<BlogDetails />} />
