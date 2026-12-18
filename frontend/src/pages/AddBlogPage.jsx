@@ -3,7 +3,7 @@ import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
-function AdminDashboard() {
+function AddBlogPage() {
   const navigate = useNavigate();
 
   const [title, setTitle] = useState("");
@@ -207,4 +207,4 @@ function AdminDashboard() {
   );
 }
 
-export default AdminDashboard;
+export default AddBlogPage;
